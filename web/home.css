@@ -1,0 +1,568 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff8e7;
+}
+
+/* HERO */
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.65)),
+        url('images/food-bg.jpg') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.75));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    animation: fadeInUp 1.2s ease;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 span {
+    color: #f4a300;
+}
+
+.tagline {
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cta-btn {
+    display: inline-block;
+    background: #e63946;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(230,57,70,0.4);
+}
+
+.cta-btn:hover {
+    background: #f4a300;
+    color: #5a2e00;
+    transform: translateY(-3px);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* QUOTE STRIP */
+.quote-strip {
+    background: #2b2b2b;
+    color: #f4a300;
+    text-align: center;
+    padding: 22px;
+    border-top: 2px solid #f4a300;
+    border-bottom: 2px solid #f4a300;
+}
+
+#rotating-quote {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+}
+
+/* GALLERY / MENU */
+.gallery {
+    padding: 70px 60px;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-size: 34px;
+    color: #d62828;
+    margin-bottom: 30px;
+}
+
+.meal-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    padding: 10px 28px;
+    border: 2px solid #d62828;
+    background: transparent;
+    color: #d62828;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: #d62828;
+    color: white;
+}
+
+.meal-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.menu-item-card {
+    background: white;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    position: relative;
+    text-align: left;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.menu-item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.menu-item-card.selected {
+    border: 2px solid #f4a300;
+    background: #fff8e0;
+}
+
+.menu-item-img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.dot.veg { background: #588157; }
+.dot.nonveg { background: #d62828; }
+
+.item-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.item-price {
+    color: #f4a300;
+    font-weight: 700;
+}
+
+.no-items {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+}
+
+/* SELECTED BAR */
+.selected-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #2b2b2b;
+    color: white;
+    padding: 16px 40px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.selected-bar.active {
+    display: flex;
+}
+
+.selected-bar .proceed-btn {
+    background: #f4a300;
+    color: #5a2e00;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #5a2e00;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* SLOT POPUP */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+    background: #fff8e7;
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 480px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    animation: fadeInUp 0.4s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #d62828;
+}
+
+.modal-box h3 { color: #d62828; font-size: 24px; margin-bottom: 6px; }
+.modal-item { color: #5a2e00; font-weight: 600; margin-bottom: 20px; }
+
+.slot-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.slot-btn {
+    background: white;
+    border: 2px solid #f4a300;
+    border-radius: 12px;
+    padding: 14px 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.25s ease;
+}
+.slot-btn small { display: block; color: #888; font-weight: 400; margin-top: 4px; }
+.slot-btn:hover { background: #f4a300; color: #5a2e00; }
+.slot-btn.full { opacity: 0.4; pointer-events: none; }
+
+
+/* BOOKING FORM */
+
+.booking-form {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fffaf0;
+    border-radius: 15px;
+    text-align: left;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.booking-form h2 {
+    color: #df2929;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.booking-form h4 {
+    color: #603000;
+    margin-bottom: 10px;
+}
+
+.booking-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #603000;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0cba5;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: white;
+    outline: none;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+    border-color: #ed9c00;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0cc;
+    border-radius: 10px;
+}
+
+.total-section h2 {
+    color: #df2929;
+    margin: 0;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #df2929;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.confirm-btn:hover {
+    background: #a81717;
+    transform: translateY(-2px);
+}
+
+/* SELECTED SLOT */
+
+.slot-btn.active {
+    background: #f5a000;
+    color: #3d2500;
+    border-color: #e68b00;
+}
+
+.slot-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.modal-box {
+    max-height: 85vh;
+    overflow-y: auto;
+    width: min(90%, 520px);
+}
+
+
+/* ===== PROFESSIONAL BOOKING FORM ===== */
+
+#modalContent {
+    width: 100%;
+}
+
+#modalContent h3 {
+    text-align: center;
+    color: #df2828;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.booking-summary {
+    background: #fff1cf;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    color: #603500;
+}
+
+.booking-summary p {
+    margin: 8px 0;
+}
+
+#bookingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#bookingForm label {
+    font-weight: 600;
+    color: #542d00;
+    margin-top: 8px;
+}
+
+#bookingForm input,
+#bookingForm select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+#bookingForm input:focus,
+#bookingForm select:focus {
+    outline: none;
+    border-color: #ed3030;
+    box-shadow: 0 0 5px rgba(237,48,48,.2);
+}
+
+.total-box {
+    background: #fff0ce;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #c92727;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.confirm-btn {
+    background: #df2828;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.confirm-btn:hover {
+    background: #ad1717;
+}
+
+.back-btn {
+    display: block;
+    margin: 15px auto 0;
+    padding: 10px 18px;
+    background: transparent;
+    color: #df2828;
+    border: 1px solid #df2828;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#qrSection {
+    text-align: center;
+    background: #fff9eb;
+    border: 1px dashed #e2a000;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 12px;
+}
+
+#qrSection img {
+    display: block;
+    margin: 15px auto;
+    max-width: 180px;
+}
+
+#qrSection h2 {
+    color: #df2828;
+}
+
+#qrSection p {
+    font-size: 12px;
+    color: #777;
+}
+
+.slot-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.slot-btn.active {
+    background: #ffa500;
+    border-color: #ffa500;
+    color: #432300;
+}
+
+@media(max-width: 600px) {
+    .modal-box {
+        width: 92%;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 18px;
+    }
+}
+
+
+/* HERO SECTION BUTTONS */
+.hero-btn {
+    display: inline-block;
+    background: #e53945;
+    color: #ffffff !important;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none !important;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 8px;
+    border: 2px solid #e53945;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(229, 57, 69, 0.25);
+}
+
+.hero-btn:hover {
+    background: #bd2633;
+    border-color: #bd2633;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(229, 57, 69, 0.35);
+}
+
+
+.hero-btn {
+    display: inline-block !important;
+    background-color: red !important;
+    color: white !important;
+    padding: 15px 30px !important;
+    border-radius: 30px !important;
+    text-decoration: none !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    margin: 10px !important;
+}
