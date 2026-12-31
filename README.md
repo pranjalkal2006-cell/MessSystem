@@ -34,7 +34,7 @@ MessSystem is a web-based college mess management application that allows studen
 1. Start Apache and MySQL in XAMPP.
 2. Open phpMyAdmin.
 3. Create a database named `mess_system`.
-4. Import the provided `mess_system_schema.sql` file.
+4. Import the provided `mess_system (2).sql` file.
 5. Configure the database connection in `DBConnection.java` according to your local MySQL settings.
 
 **Note:** Do not use real passwords or private student data in the public repository.
